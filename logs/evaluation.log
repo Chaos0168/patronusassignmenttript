@@ -1,0 +1,349 @@
+======================================================================
+AGENTIC KNOWLEDGE SYSTEM - EVALUATION LOG
+Run at: 2026-03-05T09:43:28.034951+00:00
+Model: gemini-2.5-flash | Embeddings: all-MiniLM-L6-v2 | VectorDB: ChromaDB
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+TEST: Test 1: The Verification Challenge
+QUERY: What is the total number of jobs reported, and where exactly is this stated?
+EXPECTED: The system must retrieve the correct integer AND return the exact page number and a verifiable citation from the document.
+──────────────────────────────────────────────────────────────────────
+
+AGENT TRACE:
+  [2026-03-05T09:42:08.659104+00:00] QUERY: What is the total number of jobs reported, and where exactly is this stated?
+
+  [2026-03-05T09:42:10.726362+00:00] ACTION: search_tables({"query": "total number of jobs"})
+
+  [2026-03-05T09:42:15.356581+00:00] OBSERVATION from search_tables:
+    - Page 19 (table) score=0.3547
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4
+| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | 
+    - Page 19 (table) score=0.3494
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA, Col1, C
+    - Page 27 (table) score=0.3434
+      [AUTHORITATIVE DATA TABLE on page 27] Columns: GVA EMPLOYMENT, Col1, Col2
+| GVA EMPLOYMENT | Col1 | Col2 |
+| --- | --- | --- |
+| 2021 | €1,075,523,670
+    - Page 15 (table) score=0.3391
+      [AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DI
+    - Page 20 (table) score=0.3318
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY 
+    - Page 20 (table) score=0.3105
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOT
+    - Page 14 (table) score=0.2741
+      [AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS
+    - Page 29 (table) score=0.252
+      [AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS
+    - Page 20 (table) score=0.2495
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2
+| SERVICES OFFERED (TAXONOMY GRO
+    - Page 13 (table) score=0.2238
+      [AUTHORITATIVE DATA TABLE on page 13] Columns: LARGE, Col1, Col2, Col3, Col4, MEDIUM, Col6, Col7, Col8, Col9, SMALL, Col11, Col12, Col13, Col14, MICRO
+
+  [2026-03-05T09:42:17.970905+00:00] THINK:
+    The total number of jobs reported is 7,351. This is stated in Table 4.2 on page 19, under the 'EMPLOYMENT' column, as well as on page 20 and page 27.
+
+  [2026-03-05T09:42:17.971000+00:00] FINAL ANSWER:
+    The total number of jobs reported is 7,351. This is stated in Table 4.2 on page 19, under the 'EMPLOYMENT' column, as well as on page 20 and page 27.
+
+TRACE ANALYSIS:
+  Iterations      : 2
+  Duration        : 9.31s
+  Tools used      : search_tables
+  Search queries  : ['total number of jobs']
+  Calculations    : []
+  Pages referenced: [13, 14, 15, 19, 20, 27, 29]
+  Total chunks    : 10
+
+FINAL ANSWER:
+  The total number of jobs reported is 7,351. This is stated in Table 4.2 on page 19, under the 'EMPLOYMENT' column, as well as on page 20 and page 27.
+
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+TEST: Test 2: The Data Synthesis Challenge
+QUERY: Compare the concentration of 'Pure-Play' cybersecurity firms in the South-West against the National Average.
+EXPECTED: The system must navigate regional tables, extract correct comparative metrics, and synthesize a mathematically accurate response.
+──────────────────────────────────────────────────────────────────────
+
+AGENT TRACE:
+  [2026-03-05T09:42:27.972444+00:00] QUERY: Compare the concentration of 'Pure-Play' cybersecurity firms in the South-West against the National Average.
+
+  [2026-03-05T09:42:30.284584+00:00] ACTION: search_tables({"query": "Pure-Play cybersecurity firms South-West"})
+
+  [2026-03-05T09:42:30.362479+00:00] OBSERVATION from search_tables:
+    - Page 19 (table) score=0.4618
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4
+| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | 
+    - Page 26 (table) score=0.4493
+      [AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1
+| Tines automation solution supports cyber security professionals in managing and mitigating
+    - Page 20 (table) score=0.3819
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2
+| SERVICES OFFERED (TAXONOMY GRO
+    - Page 22 (table) score=0.3621
+      [AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1
+| COMPARATOR REGION | Col1 |
+| --- | --- |
+| Estonia | Number of known fri ms: 
+    - Page 15 (table) score=0.3493
+      [AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DI
+    - Page 14 (table) score=0.3142
+      [AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS
+    - Page 11 (table) score=0.2727
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Securing applications, networks, and cloud environments |
+
+    - Page 29 (table) score=0.2662
+      [AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS
+    - Page 11 (table) score=0.24
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Managed security service provision (MSSP) and advisory ser
+    - Page 20 (table) score=0.2079
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY 
+
+  [2026-03-05T09:42:30.362550+00:00] ACTION: search_tables({"query": "Pure-Play cybersecurity firms national"})
+
+  [2026-03-05T09:42:30.385481+00:00] OBSERVATION from search_tables:
+    - Page 26 (table) score=0.4517
+      [AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1
+| Tines automation solution supports cyber security professionals in managing and mitigating
+    - Page 19 (table) score=0.449
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4
+| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | 
+    - Page 22 (table) score=0.4113
+      [AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1
+| COMPARATOR REGION | Col1 |
+| --- | --- |
+| Estonia | Number of known fri ms: 
+    - Page 20 (table) score=0.3661
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2
+| SERVICES OFFERED (TAXONOMY GRO
+    - Page 15 (table) score=0.3484
+      [AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DI
+    - Page 11 (table) score=0.2919
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Securing applications, networks, and cloud environments |
+
+    - Page 14 (table) score=0.2898
+      [AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS
+    - Page 11 (table) score=0.2443
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Managed security service provision (MSSP) and advisory ser
+    - Page 20 (table) score=0.2147
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY 
+    - Page 29 (table) score=0.2119
+      [AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS
+
+  [2026-03-05T09:42:30.385550+00:00] ACTION: search_tables({"query": "total cybersecurity firms South-West"})
+
+  [2026-03-05T09:42:30.395826+00:00] OBSERVATION from search_tables:
+    - Page 19 (table) score=0.5401
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4
+| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | 
+    - Page 26 (table) score=0.4924
+      [AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1
+| Tines automation solution supports cyber security professionals in managing and mitigating
+    - Page 20 (table) score=0.4346
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2
+| SERVICES OFFERED (TAXONOMY GRO
+    - Page 15 (table) score=0.4238
+      [AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DI
+    - Page 14 (table) score=0.3777
+      [AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS
+    - Page 22 (table) score=0.3699
+      [AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1
+| COMPARATOR REGION | Col1 |
+| --- | --- |
+| Estonia | Number of known fri ms: 
+    - Page 29 (table) score=0.3632
+      [AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS
+    - Page 11 (table) score=0.3251
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Securing applications, networks, and cloud environments |
+
+    - Page 20 (table) score=0.3074
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY 
+    - Page 11 (table) score=0.2904
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Managed security service provision (MSSP) and advisory ser
+
+  [2026-03-05T09:42:30.395875+00:00] ACTION: search_tables({"query": "total cybersecurity firms national"})
+
+  [2026-03-05T09:42:30.427901+00:00] OBSERVATION from search_tables:
+    - Page 19 (table) score=0.5456
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4
+| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | 
+    - Page 26 (table) score=0.5063
+      [AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1
+| Tines automation solution supports cyber security professionals in managing and mitigating
+    - Page 22 (table) score=0.452
+      [AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1
+| COMPARATOR REGION | Col1 |
+| --- | --- |
+| Estonia | Number of known fri ms: 
+    - Page 15 (table) score=0.4508
+      [AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DI
+    - Page 20 (table) score=0.4219
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2
+| SERVICES OFFERED (TAXONOMY GRO
+    - Page 14 (table) score=0.3694
+      [AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS
+    - Page 11 (table) score=0.3598
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Securing applications, networks, and cloud environments |
+
+    - Page 20 (table) score=0.3477
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY 
+    - Page 29 (table) score=0.3237
+      [AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3
+| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS
+    - Page 11 (table) score=0.3004
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Managed security service provision (MSSP) and advisory ser
+
+  [2026-03-05T09:42:34.677823+00:00] ACTION: calculate({"expression": "(37 + 3) / ((37 + 92) + (3 + 27)) * 100"})
+
+  [2026-03-05T09:42:34.678093+00:00] OBSERVATION from calculate:
+    Result: {
+    "expression": "(37 + 3) / ((37 + 92) + (3 + 27)) * 100",
+    "result": 25.157232704402517,
+    "formatted": "25.157233"
+}
+
+  [2026-03-05T09:42:38.049100+00:00] THINK:
+    The concentration of 'Pure-Play' cybersecurity firms in the South-West region (Cork and Limerick) is approximately 25.16% (calculated from page 15). This is lower than the national average, where 'Dedicated Cyber Security Services' firms represent 33% of all cybersecurity firms (Table 4.2, page 19).
+
+  [2026-03-05T09:42:38.049214+00:00] FINAL ANSWER:
+    The concentration of 'Pure-Play' cybersecurity firms in the South-West region (Cork and Limerick) is approximately 25.16% (calculated from page 15). This is lower than the national average, where 'Dedicated Cyber Security Services' firms represent 33% of all cybersecurity firms (Table 4.2, page 19).
+
+TRACE ANALYSIS:
+  Iterations      : 3
+  Duration        : 10.08s
+  Tools used      : calculate, search_tables
+  Search queries  : ['Pure-Play cybersecurity firms South-West', 'Pure-Play cybersecurity firms national', 'total cybersecurity firms South-West', 'total cybersecurity firms national']
+  Calculations    : ['(37 + 3) / ((37 + 92) + (3 + 27)) * 100']
+  Pages referenced: [11, 14, 15, 19, 20, 22, 26, 29]
+  Total chunks    : 40
+
+FINAL ANSWER:
+  The concentration of 'Pure-Play' cybersecurity firms in the South-West region (Cork and Limerick) is approximately 25.16% (calculated from page 15). This is lower than the national average, where 'Dedicated Cyber Security Services' firms represent 33% of all cybersecurity firms (Table 4.2, page 19).
+
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+TEST: Test 3: The Forecasting Challenge
+QUERY: Based on our 2022 baseline and the stated 2030 job target, what is the required compound annual growth rate (CAGR) to hit that goal?
+EXPECTED: The system must find the historical baseline and future target, recognize the need for a mathematical operation, and execute the CAGR calculation using a tool.
+──────────────────────────────────────────────────────────────────────
+
+AGENT TRACE:
+  [2026-03-05T09:42:48.051468+00:00] QUERY: Based on our 2022 baseline and the stated 2030 job target, what is the required compound annual growth rate (CAGR) to hit that goal?
+
+  [2026-03-05T09:42:50.656206+00:00] ACTION: search_tables({"query": "employment 2021 2030"})
+
+  [2026-03-05T09:42:50.707326+00:00] OBSERVATION from search_tables:
+    - Page 27 (table) score=0.3348
+      [AUTHORITATIVE DATA TABLE on page 27] Columns: GVA EMPLOYMENT, Col1, Col2
+| GVA EMPLOYMENT | Col1 | Col2 |
+| --- | --- | --- |
+| 2021 | €1,075,523,670
+    - Page 20 (table) score=0.2677
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY 
+    - Page 26 (table) score=0.2417
+      [AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1
+| Tines automation solution supports cyber security professionals in managing and mitigating
+    - Page 19 (table) score=0.2326
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4
+| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | 
+    - Page 20 (table) score=0.2234
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOT
+    - Page 19 (table) score=0.2232
+      [AUTHORITATIVE DATA TABLE on page 19] Columns: ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA, Col1, C
+    - Page 15 (table) score=0.2029
+      [AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DI
+    - Page 22 (table) score=0.1622
+      [AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1
+| COMPARATOR REGION | Col1 |
+| --- | --- |
+| Estonia | Number of known fri ms: 
+    - Page 20 (table) score=0.1603
+      [AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2
+| SERVICES OFFERED (TAXONOMY GRO
+    - Page 11 (table) score=0.1364
+      [AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1
+| CATEGORY DEFINITION |
+| --- |
+| Securing applications, networks, and cloud environments |
+
+
+  [2026-03-05T09:43:24.099408+00:00] ACTION: calculate({"expression": "((17333 / 7351)**(1 / 9)) - 1"})
+
+  [2026-03-05T09:43:24.099757+00:00] OBSERVATION from calculate:
+    Result: {
+    "expression": "((17333 / 7351)**(1 / 9)) - 1",
+    "result": 0.0999980716195934,
+    "formatted": "0.099998"
+}
+
+  [2026-03-05T09:43:28.031438+00:00] THINK:
+    Based on the 2021 baseline employment of 7,351 and the 2030 job target of 17,333, the required compound annual growth rate (CAGR) to achieve this goal is approximately **10.0%**.
+    
+    This calculation is based on data from the authoritative table on page 27 of the report.
+
+  [2026-03-05T09:43:28.031561+00:00] FINAL ANSWER:
+    Based on the 2021 baseline employment of 7,351 and the 2030 job target of 17,333, the required compound annual growth rate (CAGR) to achieve this goal is approximately **10.0%**.
+    
+    This calculation is based on data from the authoritative table on page 27 of the report.
+
+TRACE ANALYSIS:
+  Iterations      : 3
+  Duration        : 39.98s
+  Tools used      : calculate, search_tables
+  Search queries  : ['employment 2021 2030']
+  Calculations    : ['((17333 / 7351)**(1 / 9)) - 1']
+  Pages referenced: [11, 15, 19, 20, 22, 26, 27]
+  Total chunks    : 10
+
+FINAL ANSWER:
+  Based on the 2021 baseline employment of 7,351 and the 2030 job target of 17,333, the required compound annual growth rate (CAGR) to achieve this goal is approximately **10.0%**.
+
+This calculation is based on data from the authoritative table on page 27 of the report.
+
+======================================================================
+
+
+======================================================================
+OVERALL SUMMARY
+======================================================================
+  Test 1: The Verification Challenge — 9.31s, 2 iterations
+  Test 2: The Data Synthesis Challenge — 10.08s, 3 iterations
+  Test 3: The Forecasting Challenge — 39.98s, 3 iterations
+======================================================================

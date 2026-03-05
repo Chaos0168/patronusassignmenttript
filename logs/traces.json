@@ -1,0 +1,733 @@
+{
+  "run_timestamp": "2026-03-05T09:43:28.032032+00:00",
+  "system_config": {
+    "model": "gemini-2.5-flash",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "vector_store": "ChromaDB (cosine, HNSW)",
+    "agent_type": "ReAct with native function calling",
+    "temperature": 0.1,
+    "max_iterations": 10
+  },
+  "total_tests": 3,
+  "results": [
+    {
+      "query": "What is the total number of jobs reported, and where exactly is this stated?",
+      "answer": "The total number of jobs reported is 7,351. This is stated in Table 4.2 on page 19, under the 'EMPLOYMENT' column, as well as on page 20 and page 27.",
+      "trace": [
+        {
+          "step": 0,
+          "type": "query",
+          "content": "What is the total number of jobs reported, and where exactly is this stated?",
+          "timestamp": "2026-03-05T09:42:08.659104+00:00"
+        },
+        {
+          "step": 1,
+          "type": "action",
+          "tool": "search_tables",
+          "args": {
+            "query": "total number of jobs"
+          },
+          "timestamp": "2026-03-05T09:42:10.726362+00:00"
+        },
+        {
+          "step": 1,
+          "type": "observation",
+          "tool": "search_tables",
+          "content": "[\n  {\n    \"chunk_id\": \"table_p19_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Total: | 489 |  | 7,351 |  |\\n| Dedication of Service | N | % | N | % |\\n| Dedicated Cyber Security Services | 160 | 33% | 3,368 | 46% |\\n| Diversified Services That Include a Cyber Security Ofef ring | 329 | 67% | 3,983 | 54% |\\n| Country of Origin |  |  |  |  |\\n| Domestic Firms | 240 | 49% | 2,101 | 29% |\\n| Foreign-Owned Firms | 249 | 51% | 5,250 | 71% |\\n| Size |  |  |  |  |\\n| Large | 217 | 44% | 5,304 | 72% |\\n| Medium | 58 | 12% | 1,130 | 15% |\\n| Small | 77 | 16% | 620 | 8% |\\n| Micro | 137 | 28% | 297 | 4% |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3547\n  },\n  {\n    \"chunk_id\": \"table_p19_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA, Col1, Col2, Col3, Col4\\n| ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Dedicated | \\u20ac75k | \\u20ac136k | 3,372 | \\u20ac459m |\\n| Diversified | \\u20ac77k | \\u20ac155k | 3,983 | \\u20ac617m |\\n| Total estimated GVA: |  |  |  | \\u20ac1.1bn |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3494\n  },\n  {\n    \"chunk_id\": \"table_p27_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 27] Columns: GVA EMPLOYMENT, Col1, Col2\\n| GVA EMPLOYMENT | Col1 | Col2 |\\n| --- | --- | --- |\\n| 2021 | \\u20ac1,075,523,670 (current estimate) | 7,351 (current estimate) |\\n| 2022 | \\u20ac1,183,076,038 (projection) | 8,086 (projection) |\\n| 2023 | \\u20ac1,301,383,641 | 8,895 |\\n| 2024 | \\u20ac1,431,522,005 | 9,784 |\\n| 2025 | \\u20ac1,574,674,206 | 10,763 |\\n| 2026 | \\u20ac1,732,141,627 | 11,839 |\\n| 2027 | \\u20ac1,905,355,789 | 13,023 |\\n| 2028 | \\u20ac2,095,891,368 | 14,325 |\\n| 2029 | \\u20ac2,305,480,505 | 15,758 |\\n| 2030 | \\u20ac2,536,028,556 (c. \\u20ac2.5bn) | 17,333 |\",\n    \"page_number\": 27,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3434\n  },\n  {\n    \"chunk_id\": \"table_p15_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3, Col4\\n| REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Cork | 129 | 37 | 92 | 7 |\\n| Galway | 39 | 8 | 31 | 5 |\\n| Dublin | 397 | 100 | 297 | 4 |\\n| Limerick | 30 | 3 | 27 | 3 |\\n| Belfast | 86 | 31 | 55 | 3 |\\n| Ireland | 734 | 191 | 543 | 1.5 |\",\n    \"page_number\": 15,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3391\n  },\n  {\n    \"chunk_id\": \"table_p20_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\\n| NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION) | Col1 | Col2 | Col3 | Col4 | Col5 |\\n| --- | --- | --- | --- | --- | --- |\\n| Ireland | 489 (9.7)12 | 7,351 | \\u20ac2.1bn | \\u20ac1.1bn | \\u20ac75k |\\n| Northern Ireland 13 | 104 (6)14 | 2,299 | Not Estimated | \\u00a3161m (\\u20ac190m) | \\u00a348k (\\u20ac55k) |\\n| UK 15 | 1,838 (2.7)16 | 52,727 | \\u00a310.1bn (\\u20ac11.9bn) | \\u00a35.3bn (\\u20ac6.3bn) | \\u00a360k (\\u20ac70k)17 |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3318\n  },\n  {\n    \"chunk_id\": \"table_p20_2\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOTAL GVA, Col1, Col2, Col3, Col4\\n| TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOTAL GVA | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Dedicated | \\u20ac75k | \\u20ac136k | 3,372 | \\u20ac459m |\\n| Diversified | \\u20ac77k | \\u20ac155k | 3,983 | \\u20ac617m |\\n| Total estimate GVA: |  |  |  | \\u20ac1.1bn |\\n| Total revenue estimate: |  |  |  | \\u20ac2.1bn |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3105\n  },\n  {\n    \"chunk_id\": \"table_p14_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Large (250 FTEs or more) | 194 (89%)9 | 23 (11%) | 217 |\\n| Medium (50 - 249 FTEs) | 17 (29%) | 41 (71%) | 58 |\\n| Small (10 \\u2013 49 FTEs) | 23 (30%) | 54 (70%) | 77 |\\n| Micro (1 - 9 FTEs) | 15 (11%) | 122 (89%) | 137 |\\n| Total | 249 (51%) | 240 (49%) | 489 |\",\n    \"page_number\": 14,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2741\n  },\n  {\n    \"chunk_id\": \"table_p29_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Percentage of surveyed fri ms that export | 80% | 83% | 79% |\\n| For firms that export, key regions |  |  |  |\\n| Europe incl. EU, EEA, EFTA | 89% | 83% | 100% |\\n| United Kingdom | 86% | 93% | 87% |\\n| North America | 73% | 70% | 80% |\\n| Asia-Pacific | 61% | 55% | 70% |\\n| Gulf States | 38% | 33% | 47% |\\n| Central or South America | 32% | 23% | 47% |\\n| Africa | 27% | 20% | 37% |\\n| Other | 6% | 5% | 7% |\",\n    \"page_number\": 29,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.252\n  },\n  {\n    \"chunk_id\": \"table_p20_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\\n| --- | --- | --- |\\n| Managed Security Service Provision and Advisory Services | 174 | 36% |\\n| Securing Applications, Networks and Cloud Environments | 151 | 31% |\\n| Risk, Compliance and Fraud | 138 | 28% |\\n| Threat Intelligence, Monitoring, Detection and Analysis | 129 | 26% |\\n| Operation Technology Security and Connected Devices | 64 | 13% |\\n| Identification, Authentication and Access Control | 56 | 11% |\\n| Other Firms | 92 | 19% |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2495\n  },\n  {\n    \"chunk_id\": \"table_p13_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 13] Columns: LARGE, Col1, Col2, Col3, Col4, MEDIUM, Col6, Col7, Col8, Col9, SMALL, Col11, Col12, Col13, Col14, MICRO, Col16, Col17, Col18, Col19, Col20\\n| LARGE | Col1 | Col2 | Col3 | Col4 | MEDIUM | Col6 | Col7 | Col8 | Col9 | SMALL | Col11 | Col12 | Col13 | Col14 | MICRO | Col16 | Col17 | Col18 | Col19 | Col20 |\\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\\n|  |  |  |  |  |  |  |  |  |  | \\u00a351M |  |  |  |  |  |  |  |  |  |  |\\n|  |  |  |  |  | \\u00a346M |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\\n|  |  |  | 87% |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\\n|  |  |  |  |  |  |  |  | 67% |  |  |  |  | 60% |  |  | 61% |  |  |  |  |\\n|  |  |  |  |  |  |  |  |  |  |  |  |  | 60% |  |  |  | 39% |  |  |  |\\n|  |  |  |  |  |  |  |  |  |  |  | 40% 40% |  |  |  |  |  |  | 39% |  |  |\\n|  |  |  |  |  |  | 33% |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\\n|  | 13% |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\",\n    \"page_number\": 13,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2238\n  }\n]",
+          "chunks_retrieved": [
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.3547,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\n| --- | --- | --- | --- | --- |\n| Total: | ..."
+            },
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.3494,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA, Col1, Col2, Col3, Col4\n| ESTIMATED GVA ESTIMATED NUMBER T..."
+            },
+            {
+              "page": 27,
+              "type": "table",
+              "score": 0.3434,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 27] Columns: GVA EMPLOYMENT, Col1, Col2\n| GVA EMPLOYMENT | Col1 | Col2 |\n| --- | --- | --- |\n| 2021 | \u20ac1,075,523,670 (current estimate) | 7,351 (current estimate) |\n|..."
+            },
+            {
+              "page": 15,
+              "type": "table",
+              "score": 0.3391,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3,..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.3318,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\n| NO. OF..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.3105,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOTAL GVA, Col1, Col2, Col3, Col4\n| TYPE OF FIRM AVER..."
+            },
+            {
+              "page": 14,
+              "type": "table",
+              "score": 0.2741,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 29,
+              "type": "table",
+              "score": 0.252,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.2495,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\n| ---..."
+            },
+            {
+              "page": 13,
+              "type": "table",
+              "score": 0.2238,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 13] Columns: LARGE, Col1, Col2, Col3, Col4, MEDIUM, Col6, Col7, Col8, Col9, SMALL, Col11, Col12, Col13, Col14, MICRO, Col16, Col17, Col18, Col19, Col20\n| LARGE | Col1..."
+            }
+          ],
+          "timestamp": "2026-03-05T09:42:15.356581+00:00"
+        },
+        {
+          "step": 2,
+          "type": "think",
+          "content": "The total number of jobs reported is 7,351. This is stated in Table 4.2 on page 19, under the 'EMPLOYMENT' column, as well as on page 20 and page 27.",
+          "timestamp": "2026-03-05T09:42:17.970905+00:00"
+        },
+        {
+          "step": 2,
+          "type": "answer",
+          "content": "The total number of jobs reported is 7,351. This is stated in Table 4.2 on page 19, under the 'EMPLOYMENT' column, as well as on page 20 and page 27.",
+          "timestamp": "2026-03-05T09:42:17.971000+00:00"
+        }
+      ],
+      "iterations": 2,
+      "duration_seconds": 9.31,
+      "model": "gemini-2.5-flash",
+      "timestamp": "2026-03-05T09:42:17.971029+00:00",
+      "trace_analysis": {
+        "tools_used_count": 1,
+        "tools_used": [
+          {
+            "tool": "search_tables",
+            "args": {
+              "query": "total number of jobs"
+            }
+          }
+        ],
+        "unique_tools": [
+          "search_tables"
+        ],
+        "search_queries": [
+          "total number of jobs"
+        ],
+        "calculations_made": [],
+        "pages_referenced": [
+          13,
+          14,
+          15,
+          19,
+          20,
+          27,
+          29
+        ],
+        "chunks_retrieved_total": 10
+      },
+      "test_id": "test_1_verification",
+      "test_name": "Test 1: The Verification Challenge",
+      "expected_behavior": "The system must retrieve the correct integer AND return the exact page number and a verifiable citation from the document."
+    },
+    {
+      "query": "Compare the concentration of 'Pure-Play' cybersecurity firms in the South-West against the National Average.",
+      "answer": "The concentration of 'Pure-Play' cybersecurity firms in the South-West region (Cork and Limerick) is approximately 25.16% (calculated from page 15). This is lower than the national average, where 'Dedicated Cyber Security Services' firms represent 33% of all cybersecurity firms (Table 4.2, page 19).",
+      "trace": [
+        {
+          "step": 0,
+          "type": "query",
+          "content": "Compare the concentration of 'Pure-Play' cybersecurity firms in the South-West against the National Average.",
+          "timestamp": "2026-03-05T09:42:27.972444+00:00"
+        },
+        {
+          "step": 1,
+          "type": "action",
+          "tool": "search_tables",
+          "args": {
+            "query": "Pure-Play cybersecurity firms South-West"
+          },
+          "timestamp": "2026-03-05T09:42:30.284584+00:00"
+        },
+        {
+          "step": 1,
+          "type": "observation",
+          "tool": "search_tables",
+          "content": "[\n  {\n    \"chunk_id\": \"table_p19_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Total: | 489 |  | 7,351 |  |\\n| Dedication of Service | N | % | N | % |\\n| Dedicated Cyber Security Services | 160 | 33% | 3,368 | 46% |\\n| Diversified Services That Include a Cyber Security Ofef ring | 329 | 67% | 3,983 | 54% |\\n| Country of Origin |  |  |  |  |\\n| Domestic Firms | 240 | 49% | 2,101 | 29% |\\n| Foreign-Owned Firms | 249 | 51% | 5,250 | 71% |\\n| Size |  |  |  |  |\\n| Large | 217 | 44% | 5,304 | 72% |\\n| Medium | 58 | 12% | 1,130 | 15% |\\n| Small | 77 | 16% | 620 | 8% |\\n| Micro | 137 | 28% | 297 | 4% |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4618\n  },\n  {\n    \"chunk_id\": \"table_p26_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventions, vulnerability management, endpoint detection and response, and fraud analysis and reporting. Tines has successfully raised $41m across 3 funding rounds. The company received initial funding in Q4 2019 and has since then received investment in Q1 2021, and again in Q2. Investors include Blossom Capital, Accel, Silicon Valley CISO Investments among others. |\\n| --- |\\n| Nova Leah develop expert cybersecurity risk assessment solutions specific for connected medical devices. Nova Leah has successfully raised \\u20ac6.5m across 3 funding rounds between Q4 2017 and Q1 2019. Investors include Enterprise Ireland, COSIMO Venture, Sure Valley Venture, and Kernal Capital. The firm has recently received backing from the venture arm of US-health giant Northwell Health, a New York healthcare provider with 23 hospitals and 830 outpatient facilities, and has continued ambitions to grow. |\\n| Vaultree ofef r encryption as a service that enables firms to communicate safely in a manner that supports compliance. Vaultree has successfully raised $3.3m in their first funding round during Q4 of 2021. Investors include Enterprise Ireland, Unpopular Ventures, Halo Business Angel Network, TenEleven Ventures among others. |\\n| 4Securitas provide a \\u2018post-perimeter\\u2019 security tool that complements a traditional perimeter security model that resides at the application or data layer and monitors and protects physical/VM/Cloud/Container platforms where the data is stored. 4Securitas raised \\u20ac2.4m worth of funding across 2 funding rounds in October 2019 and September 2021. Investors include AVM Gestioni, Enterprise Ireland, and ITrust. |\",\n    \"page_number\": 26,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4493\n  },\n  {\n    \"chunk_id\": \"table_p20_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\\n| --- | --- | --- |\\n| Managed Security Service Provision and Advisory Services | 174 | 36% |\\n| Securing Applications, Networks and Cloud Environments | 151 | 31% |\\n| Risk, Compliance and Fraud | 138 | 28% |\\n| Threat Intelligence, Monitoring, Detection and Analysis | 129 | 26% |\\n| Operation Technology Security and Connected Devices | 64 | 13% |\\n| Identification, Authentication and Access Control | 56 | 11% |\\n| Other Firms | 92 | 19% |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3819\n  },\n  {\n    \"chunk_id\": \"table_p22_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\\n| COMPARATOR REGION | Col1 |\\n| --- | --- |\\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation of digital culture across Estonian society has allowed its citizens to interact with the state almost exclusively in an online environment through a personal digital identifci ation card, and demonstrates how a state can proactively engage with the private sector to increase resilience and prevent cybercrime.21 The cyberattack against the Estonian state in 2007 resulted in a coordinated reassessment of the nation\\u2019s approach to cyber security, which saw greater cooperation between volunteers, government, and the private sector to ensure wider society was digitally literate and the online environment secure. Ireland should learn from the Estonian approach to national cyber security, promoting cyber security due diligence across all aspects of society. This will reduce the threat of future attacks on the state and promote better integration of technology across society. |\\n| Israel | Number of fri ms: 424 22 (5 per 100,000 national population) Key comparisons: Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Key strengths: Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. Key Strengths: Number of fri ms: 424 (5 per 100,000 national population) Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. The Israeli government supports the cyber security sector in a number of ways. The country has a strong technological sector that is supported well by the government and their Advanced Technology Park (one of six centres nationally) facilitates both theoretical and practical development of the sector in line with public and private interests, attracting international frims like Oracle, Dell, EMC, IBM and Deutsch Telekom to conduct R & D work in Israel. |\",\n    \"page_number\": 22,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3621\n  },\n  {\n    \"chunk_id\": \"table_p15_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3, Col4\\n| REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Cork | 129 | 37 | 92 | 7 |\\n| Galway | 39 | 8 | 31 | 5 |\\n| Dublin | 397 | 100 | 297 | 4 |\\n| Limerick | 30 | 3 | 27 | 3 |\\n| Belfast | 86 | 31 | 55 | 3 |\\n| Ireland | 734 | 191 | 543 | 1.5 |\",\n    \"page_number\": 15,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3493\n  },\n  {\n    \"chunk_id\": \"table_p14_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Large (250 FTEs or more) | 194 (89%)9 | 23 (11%) | 217 |\\n| Medium (50 - 249 FTEs) | 17 (29%) | 41 (71%) | 58 |\\n| Small (10 \\u2013 49 FTEs) | 23 (30%) | 54 (70%) | 77 |\\n| Micro (1 - 9 FTEs) | 15 (11%) | 122 (89%) | 137 |\\n| Total | 249 (51%) | 240 (49%) | 489 |\",\n    \"page_number\": 14,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3142\n  },\n  {\n    \"chunk_id\": \"table_p11_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Securing applications, networks, and cloud environments |\\n| Operational technology, security, and connected devices |\\n| Threat intelligence, monitoring, detection, and analysis |\\n| Identification, authentication, and access control |\\n| Other firms |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2727\n  },\n  {\n    \"chunk_id\": \"table_p29_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Percentage of surveyed fri ms that export | 80% | 83% | 79% |\\n| For firms that export, key regions |  |  |  |\\n| Europe incl. EU, EEA, EFTA | 89% | 83% | 100% |\\n| United Kingdom | 86% | 93% | 87% |\\n| North America | 73% | 70% | 80% |\\n| Asia-Pacific | 61% | 55% | 70% |\\n| Gulf States | 38% | 33% | 47% |\\n| Central or South America | 32% | 23% | 47% |\\n| Africa | 27% | 20% | 37% |\\n| Other | 6% | 5% | 7% |\",\n    \"page_number\": 29,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2662\n  },\n  {\n    \"chunk_id\": \"table_p11_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Managed security service provision (MSSP) and advisory services |\\n| Risk, compliance, and fraud |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.24\n  },\n  {\n    \"chunk_id\": \"table_p20_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\\n| NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION) | Col1 | Col2 | Col3 | Col4 | Col5 |\\n| --- | --- | --- | --- | --- | --- |\\n| Ireland | 489 (9.7)12 | 7,351 | \\u20ac2.1bn | \\u20ac1.1bn | \\u20ac75k |\\n| Northern Ireland 13 | 104 (6)14 | 2,299 | Not Estimated | \\u00a3161m (\\u20ac190m) | \\u00a348k (\\u20ac55k) |\\n| UK 15 | 1,838 (2.7)16 | 52,727 | \\u00a310.1bn (\\u20ac11.9bn) | \\u00a35.3bn (\\u20ac6.3bn) | \\u00a360k (\\u20ac70k)17 |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2079\n  }\n]",
+          "chunks_retrieved": [
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.4618,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\n| --- | --- | --- | --- | --- |\n| Total: | ..."
+            },
+            {
+              "page": 26,
+              "type": "table",
+              "score": 0.4493,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventio..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.3819,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\n| ---..."
+            },
+            {
+              "page": 22,
+              "type": "table",
+              "score": 0.3621,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\n| COMPARATOR REGION | Col1 |\n| --- | --- |\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation ..."
+            },
+            {
+              "page": 15,
+              "type": "table",
+              "score": 0.3493,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3,..."
+            },
+            {
+              "page": 14,
+              "type": "table",
+              "score": 0.3142,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.2727,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Securing applications, networks, and cloud environments |\n| Operational technology, security, and connected ..."
+            },
+            {
+              "page": 29,
+              "type": "table",
+              "score": 0.2662,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.24,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Managed security service provision (MSSP) and advisory services |\n| Risk, compliance, and fraud |"
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.2079,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\n| NO. OF..."
+            }
+          ],
+          "timestamp": "2026-03-05T09:42:30.362479+00:00"
+        },
+        {
+          "step": 1,
+          "type": "action",
+          "tool": "search_tables",
+          "args": {
+            "query": "Pure-Play cybersecurity firms national"
+          },
+          "timestamp": "2026-03-05T09:42:30.362550+00:00"
+        },
+        {
+          "step": 1,
+          "type": "observation",
+          "tool": "search_tables",
+          "content": "[\n  {\n    \"chunk_id\": \"table_p26_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventions, vulnerability management, endpoint detection and response, and fraud analysis and reporting. Tines has successfully raised $41m across 3 funding rounds. The company received initial funding in Q4 2019 and has since then received investment in Q1 2021, and again in Q2. Investors include Blossom Capital, Accel, Silicon Valley CISO Investments among others. |\\n| --- |\\n| Nova Leah develop expert cybersecurity risk assessment solutions specific for connected medical devices. Nova Leah has successfully raised \\u20ac6.5m across 3 funding rounds between Q4 2017 and Q1 2019. Investors include Enterprise Ireland, COSIMO Venture, Sure Valley Venture, and Kernal Capital. The firm has recently received backing from the venture arm of US-health giant Northwell Health, a New York healthcare provider with 23 hospitals and 830 outpatient facilities, and has continued ambitions to grow. |\\n| Vaultree ofef r encryption as a service that enables firms to communicate safely in a manner that supports compliance. Vaultree has successfully raised $3.3m in their first funding round during Q4 of 2021. Investors include Enterprise Ireland, Unpopular Ventures, Halo Business Angel Network, TenEleven Ventures among others. |\\n| 4Securitas provide a \\u2018post-perimeter\\u2019 security tool that complements a traditional perimeter security model that resides at the application or data layer and monitors and protects physical/VM/Cloud/Container platforms where the data is stored. 4Securitas raised \\u20ac2.4m worth of funding across 2 funding rounds in October 2019 and September 2021. Investors include AVM Gestioni, Enterprise Ireland, and ITrust. |\",\n    \"page_number\": 26,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4517\n  },\n  {\n    \"chunk_id\": \"table_p19_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Total: | 489 |  | 7,351 |  |\\n| Dedication of Service | N | % | N | % |\\n| Dedicated Cyber Security Services | 160 | 33% | 3,368 | 46% |\\n| Diversified Services That Include a Cyber Security Ofef ring | 329 | 67% | 3,983 | 54% |\\n| Country of Origin |  |  |  |  |\\n| Domestic Firms | 240 | 49% | 2,101 | 29% |\\n| Foreign-Owned Firms | 249 | 51% | 5,250 | 71% |\\n| Size |  |  |  |  |\\n| Large | 217 | 44% | 5,304 | 72% |\\n| Medium | 58 | 12% | 1,130 | 15% |\\n| Small | 77 | 16% | 620 | 8% |\\n| Micro | 137 | 28% | 297 | 4% |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.449\n  },\n  {\n    \"chunk_id\": \"table_p22_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\\n| COMPARATOR REGION | Col1 |\\n| --- | --- |\\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation of digital culture across Estonian society has allowed its citizens to interact with the state almost exclusively in an online environment through a personal digital identifci ation card, and demonstrates how a state can proactively engage with the private sector to increase resilience and prevent cybercrime.21 The cyberattack against the Estonian state in 2007 resulted in a coordinated reassessment of the nation\\u2019s approach to cyber security, which saw greater cooperation between volunteers, government, and the private sector to ensure wider society was digitally literate and the online environment secure. Ireland should learn from the Estonian approach to national cyber security, promoting cyber security due diligence across all aspects of society. This will reduce the threat of future attacks on the state and promote better integration of technology across society. |\\n| Israel | Number of fri ms: 424 22 (5 per 100,000 national population) Key comparisons: Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Key strengths: Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. Key Strengths: Number of fri ms: 424 (5 per 100,000 national population) Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. The Israeli government supports the cyber security sector in a number of ways. The country has a strong technological sector that is supported well by the government and their Advanced Technology Park (one of six centres nationally) facilitates both theoretical and practical development of the sector in line with public and private interests, attracting international frims like Oracle, Dell, EMC, IBM and Deutsch Telekom to conduct R & D work in Israel. |\",\n    \"page_number\": 22,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4113\n  },\n  {\n    \"chunk_id\": \"table_p20_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\\n| --- | --- | --- |\\n| Managed Security Service Provision and Advisory Services | 174 | 36% |\\n| Securing Applications, Networks and Cloud Environments | 151 | 31% |\\n| Risk, Compliance and Fraud | 138 | 28% |\\n| Threat Intelligence, Monitoring, Detection and Analysis | 129 | 26% |\\n| Operation Technology Security and Connected Devices | 64 | 13% |\\n| Identification, Authentication and Access Control | 56 | 11% |\\n| Other Firms | 92 | 19% |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3661\n  },\n  {\n    \"chunk_id\": \"table_p15_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3, Col4\\n| REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Cork | 129 | 37 | 92 | 7 |\\n| Galway | 39 | 8 | 31 | 5 |\\n| Dublin | 397 | 100 | 297 | 4 |\\n| Limerick | 30 | 3 | 27 | 3 |\\n| Belfast | 86 | 31 | 55 | 3 |\\n| Ireland | 734 | 191 | 543 | 1.5 |\",\n    \"page_number\": 15,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3484\n  },\n  {\n    \"chunk_id\": \"table_p11_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Securing applications, networks, and cloud environments |\\n| Operational technology, security, and connected devices |\\n| Threat intelligence, monitoring, detection, and analysis |\\n| Identification, authentication, and access control |\\n| Other firms |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2919\n  },\n  {\n    \"chunk_id\": \"table_p14_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Large (250 FTEs or more) | 194 (89%)9 | 23 (11%) | 217 |\\n| Medium (50 - 249 FTEs) | 17 (29%) | 41 (71%) | 58 |\\n| Small (10 \\u2013 49 FTEs) | 23 (30%) | 54 (70%) | 77 |\\n| Micro (1 - 9 FTEs) | 15 (11%) | 122 (89%) | 137 |\\n| Total | 249 (51%) | 240 (49%) | 489 |\",\n    \"page_number\": 14,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2898\n  },\n  {\n    \"chunk_id\": \"table_p11_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Managed security service provision (MSSP) and advisory services |\\n| Risk, compliance, and fraud |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2443\n  },\n  {\n    \"chunk_id\": \"table_p20_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\\n| NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION) | Col1 | Col2 | Col3 | Col4 | Col5 |\\n| --- | --- | --- | --- | --- | --- |\\n| Ireland | 489 (9.7)12 | 7,351 | \\u20ac2.1bn | \\u20ac1.1bn | \\u20ac75k |\\n| Northern Ireland 13 | 104 (6)14 | 2,299 | Not Estimated | \\u00a3161m (\\u20ac190m) | \\u00a348k (\\u20ac55k) |\\n| UK 15 | 1,838 (2.7)16 | 52,727 | \\u00a310.1bn (\\u20ac11.9bn) | \\u00a35.3bn (\\u20ac6.3bn) | \\u00a360k (\\u20ac70k)17 |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2147\n  },\n  {\n    \"chunk_id\": \"table_p29_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Percentage of surveyed fri ms that export | 80% | 83% | 79% |\\n| For firms that export, key regions |  |  |  |\\n| Europe incl. EU, EEA, EFTA | 89% | 83% | 100% |\\n| United Kingdom | 86% | 93% | 87% |\\n| North America | 73% | 70% | 80% |\\n| Asia-Pacific | 61% | 55% | 70% |\\n| Gulf States | 38% | 33% | 47% |\\n| Central or South America | 32% | 23% | 47% |\\n| Africa | 27% | 20% | 37% |\\n| Other | 6% | 5% | 7% |\",\n    \"page_number\": 29,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2119\n  }\n]",
+          "chunks_retrieved": [
+            {
+              "page": 26,
+              "type": "table",
+              "score": 0.4517,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventio..."
+            },
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.449,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\n| --- | --- | --- | --- | --- |\n| Total: | ..."
+            },
+            {
+              "page": 22,
+              "type": "table",
+              "score": 0.4113,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\n| COMPARATOR REGION | Col1 |\n| --- | --- |\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation ..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.3661,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\n| ---..."
+            },
+            {
+              "page": 15,
+              "type": "table",
+              "score": 0.3484,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3,..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.2919,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Securing applications, networks, and cloud environments |\n| Operational technology, security, and connected ..."
+            },
+            {
+              "page": 14,
+              "type": "table",
+              "score": 0.2898,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.2443,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Managed security service provision (MSSP) and advisory services |\n| Risk, compliance, and fraud |"
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.2147,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\n| NO. OF..."
+            },
+            {
+              "page": 29,
+              "type": "table",
+              "score": 0.2119,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            }
+          ],
+          "timestamp": "2026-03-05T09:42:30.385481+00:00"
+        },
+        {
+          "step": 1,
+          "type": "action",
+          "tool": "search_tables",
+          "args": {
+            "query": "total cybersecurity firms South-West"
+          },
+          "timestamp": "2026-03-05T09:42:30.385550+00:00"
+        },
+        {
+          "step": 1,
+          "type": "observation",
+          "tool": "search_tables",
+          "content": "[\n  {\n    \"chunk_id\": \"table_p19_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Total: | 489 |  | 7,351 |  |\\n| Dedication of Service | N | % | N | % |\\n| Dedicated Cyber Security Services | 160 | 33% | 3,368 | 46% |\\n| Diversified Services That Include a Cyber Security Ofef ring | 329 | 67% | 3,983 | 54% |\\n| Country of Origin |  |  |  |  |\\n| Domestic Firms | 240 | 49% | 2,101 | 29% |\\n| Foreign-Owned Firms | 249 | 51% | 5,250 | 71% |\\n| Size |  |  |  |  |\\n| Large | 217 | 44% | 5,304 | 72% |\\n| Medium | 58 | 12% | 1,130 | 15% |\\n| Small | 77 | 16% | 620 | 8% |\\n| Micro | 137 | 28% | 297 | 4% |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.5401\n  },\n  {\n    \"chunk_id\": \"table_p26_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventions, vulnerability management, endpoint detection and response, and fraud analysis and reporting. Tines has successfully raised $41m across 3 funding rounds. The company received initial funding in Q4 2019 and has since then received investment in Q1 2021, and again in Q2. Investors include Blossom Capital, Accel, Silicon Valley CISO Investments among others. |\\n| --- |\\n| Nova Leah develop expert cybersecurity risk assessment solutions specific for connected medical devices. Nova Leah has successfully raised \\u20ac6.5m across 3 funding rounds between Q4 2017 and Q1 2019. Investors include Enterprise Ireland, COSIMO Venture, Sure Valley Venture, and Kernal Capital. The firm has recently received backing from the venture arm of US-health giant Northwell Health, a New York healthcare provider with 23 hospitals and 830 outpatient facilities, and has continued ambitions to grow. |\\n| Vaultree ofef r encryption as a service that enables firms to communicate safely in a manner that supports compliance. Vaultree has successfully raised $3.3m in their first funding round during Q4 of 2021. Investors include Enterprise Ireland, Unpopular Ventures, Halo Business Angel Network, TenEleven Ventures among others. |\\n| 4Securitas provide a \\u2018post-perimeter\\u2019 security tool that complements a traditional perimeter security model that resides at the application or data layer and monitors and protects physical/VM/Cloud/Container platforms where the data is stored. 4Securitas raised \\u20ac2.4m worth of funding across 2 funding rounds in October 2019 and September 2021. Investors include AVM Gestioni, Enterprise Ireland, and ITrust. |\",\n    \"page_number\": 26,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4924\n  },\n  {\n    \"chunk_id\": \"table_p20_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\\n| --- | --- | --- |\\n| Managed Security Service Provision and Advisory Services | 174 | 36% |\\n| Securing Applications, Networks and Cloud Environments | 151 | 31% |\\n| Risk, Compliance and Fraud | 138 | 28% |\\n| Threat Intelligence, Monitoring, Detection and Analysis | 129 | 26% |\\n| Operation Technology Security and Connected Devices | 64 | 13% |\\n| Identification, Authentication and Access Control | 56 | 11% |\\n| Other Firms | 92 | 19% |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4346\n  },\n  {\n    \"chunk_id\": \"table_p15_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3, Col4\\n| REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Cork | 129 | 37 | 92 | 7 |\\n| Galway | 39 | 8 | 31 | 5 |\\n| Dublin | 397 | 100 | 297 | 4 |\\n| Limerick | 30 | 3 | 27 | 3 |\\n| Belfast | 86 | 31 | 55 | 3 |\\n| Ireland | 734 | 191 | 543 | 1.5 |\",\n    \"page_number\": 15,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4238\n  },\n  {\n    \"chunk_id\": \"table_p14_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Large (250 FTEs or more) | 194 (89%)9 | 23 (11%) | 217 |\\n| Medium (50 - 249 FTEs) | 17 (29%) | 41 (71%) | 58 |\\n| Small (10 \\u2013 49 FTEs) | 23 (30%) | 54 (70%) | 77 |\\n| Micro (1 - 9 FTEs) | 15 (11%) | 122 (89%) | 137 |\\n| Total | 249 (51%) | 240 (49%) | 489 |\",\n    \"page_number\": 14,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3777\n  },\n  {\n    \"chunk_id\": \"table_p22_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\\n| COMPARATOR REGION | Col1 |\\n| --- | --- |\\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation of digital culture across Estonian society has allowed its citizens to interact with the state almost exclusively in an online environment through a personal digital identifci ation card, and demonstrates how a state can proactively engage with the private sector to increase resilience and prevent cybercrime.21 The cyberattack against the Estonian state in 2007 resulted in a coordinated reassessment of the nation\\u2019s approach to cyber security, which saw greater cooperation between volunteers, government, and the private sector to ensure wider society was digitally literate and the online environment secure. Ireland should learn from the Estonian approach to national cyber security, promoting cyber security due diligence across all aspects of society. This will reduce the threat of future attacks on the state and promote better integration of technology across society. |\\n| Israel | Number of fri ms: 424 22 (5 per 100,000 national population) Key comparisons: Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Key strengths: Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. Key Strengths: Number of fri ms: 424 (5 per 100,000 national population) Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. The Israeli government supports the cyber security sector in a number of ways. The country has a strong technological sector that is supported well by the government and their Advanced Technology Park (one of six centres nationally) facilitates both theoretical and practical development of the sector in line with public and private interests, attracting international frims like Oracle, Dell, EMC, IBM and Deutsch Telekom to conduct R & D work in Israel. |\",\n    \"page_number\": 22,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3699\n  },\n  {\n    \"chunk_id\": \"table_p29_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Percentage of surveyed fri ms that export | 80% | 83% | 79% |\\n| For firms that export, key regions |  |  |  |\\n| Europe incl. EU, EEA, EFTA | 89% | 83% | 100% |\\n| United Kingdom | 86% | 93% | 87% |\\n| North America | 73% | 70% | 80% |\\n| Asia-Pacific | 61% | 55% | 70% |\\n| Gulf States | 38% | 33% | 47% |\\n| Central or South America | 32% | 23% | 47% |\\n| Africa | 27% | 20% | 37% |\\n| Other | 6% | 5% | 7% |\",\n    \"page_number\": 29,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3632\n  },\n  {\n    \"chunk_id\": \"table_p11_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Securing applications, networks, and cloud environments |\\n| Operational technology, security, and connected devices |\\n| Threat intelligence, monitoring, detection, and analysis |\\n| Identification, authentication, and access control |\\n| Other firms |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3251\n  },\n  {\n    \"chunk_id\": \"table_p20_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\\n| NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION) | Col1 | Col2 | Col3 | Col4 | Col5 |\\n| --- | --- | --- | --- | --- | --- |\\n| Ireland | 489 (9.7)12 | 7,351 | \\u20ac2.1bn | \\u20ac1.1bn | \\u20ac75k |\\n| Northern Ireland 13 | 104 (6)14 | 2,299 | Not Estimated | \\u00a3161m (\\u20ac190m) | \\u00a348k (\\u20ac55k) |\\n| UK 15 | 1,838 (2.7)16 | 52,727 | \\u00a310.1bn (\\u20ac11.9bn) | \\u00a35.3bn (\\u20ac6.3bn) | \\u00a360k (\\u20ac70k)17 |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3074\n  },\n  {\n    \"chunk_id\": \"table_p11_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Managed security service provision (MSSP) and advisory services |\\n| Risk, compliance, and fraud |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2904\n  }\n]",
+          "chunks_retrieved": [
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.5401,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\n| --- | --- | --- | --- | --- |\n| Total: | ..."
+            },
+            {
+              "page": 26,
+              "type": "table",
+              "score": 0.4924,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventio..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.4346,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\n| ---..."
+            },
+            {
+              "page": 15,
+              "type": "table",
+              "score": 0.4238,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3,..."
+            },
+            {
+              "page": 14,
+              "type": "table",
+              "score": 0.3777,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 22,
+              "type": "table",
+              "score": 0.3699,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\n| COMPARATOR REGION | Col1 |\n| --- | --- |\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation ..."
+            },
+            {
+              "page": 29,
+              "type": "table",
+              "score": 0.3632,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.3251,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Securing applications, networks, and cloud environments |\n| Operational technology, security, and connected ..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.3074,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\n| NO. OF..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.2904,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Managed security service provision (MSSP) and advisory services |\n| Risk, compliance, and fraud |"
+            }
+          ],
+          "timestamp": "2026-03-05T09:42:30.395826+00:00"
+        },
+        {
+          "step": 1,
+          "type": "action",
+          "tool": "search_tables",
+          "args": {
+            "query": "total cybersecurity firms national"
+          },
+          "timestamp": "2026-03-05T09:42:30.395875+00:00"
+        },
+        {
+          "step": 1,
+          "type": "observation",
+          "tool": "search_tables",
+          "content": "[\n  {\n    \"chunk_id\": \"table_p19_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Total: | 489 |  | 7,351 |  |\\n| Dedication of Service | N | % | N | % |\\n| Dedicated Cyber Security Services | 160 | 33% | 3,368 | 46% |\\n| Diversified Services That Include a Cyber Security Ofef ring | 329 | 67% | 3,983 | 54% |\\n| Country of Origin |  |  |  |  |\\n| Domestic Firms | 240 | 49% | 2,101 | 29% |\\n| Foreign-Owned Firms | 249 | 51% | 5,250 | 71% |\\n| Size |  |  |  |  |\\n| Large | 217 | 44% | 5,304 | 72% |\\n| Medium | 58 | 12% | 1,130 | 15% |\\n| Small | 77 | 16% | 620 | 8% |\\n| Micro | 137 | 28% | 297 | 4% |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.5456\n  },\n  {\n    \"chunk_id\": \"table_p26_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventions, vulnerability management, endpoint detection and response, and fraud analysis and reporting. Tines has successfully raised $41m across 3 funding rounds. The company received initial funding in Q4 2019 and has since then received investment in Q1 2021, and again in Q2. Investors include Blossom Capital, Accel, Silicon Valley CISO Investments among others. |\\n| --- |\\n| Nova Leah develop expert cybersecurity risk assessment solutions specific for connected medical devices. Nova Leah has successfully raised \\u20ac6.5m across 3 funding rounds between Q4 2017 and Q1 2019. Investors include Enterprise Ireland, COSIMO Venture, Sure Valley Venture, and Kernal Capital. The firm has recently received backing from the venture arm of US-health giant Northwell Health, a New York healthcare provider with 23 hospitals and 830 outpatient facilities, and has continued ambitions to grow. |\\n| Vaultree ofef r encryption as a service that enables firms to communicate safely in a manner that supports compliance. Vaultree has successfully raised $3.3m in their first funding round during Q4 of 2021. Investors include Enterprise Ireland, Unpopular Ventures, Halo Business Angel Network, TenEleven Ventures among others. |\\n| 4Securitas provide a \\u2018post-perimeter\\u2019 security tool that complements a traditional perimeter security model that resides at the application or data layer and monitors and protects physical/VM/Cloud/Container platforms where the data is stored. 4Securitas raised \\u20ac2.4m worth of funding across 2 funding rounds in October 2019 and September 2021. Investors include AVM Gestioni, Enterprise Ireland, and ITrust. |\",\n    \"page_number\": 26,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.5063\n  },\n  {\n    \"chunk_id\": \"table_p22_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\\n| COMPARATOR REGION | Col1 |\\n| --- | --- |\\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation of digital culture across Estonian society has allowed its citizens to interact with the state almost exclusively in an online environment through a personal digital identifci ation card, and demonstrates how a state can proactively engage with the private sector to increase resilience and prevent cybercrime.21 The cyberattack against the Estonian state in 2007 resulted in a coordinated reassessment of the nation\\u2019s approach to cyber security, which saw greater cooperation between volunteers, government, and the private sector to ensure wider society was digitally literate and the online environment secure. Ireland should learn from the Estonian approach to national cyber security, promoting cyber security due diligence across all aspects of society. This will reduce the threat of future attacks on the state and promote better integration of technology across society. |\\n| Israel | Number of fri ms: 424 22 (5 per 100,000 national population) Key comparisons: Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Key strengths: Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. Key Strengths: Number of fri ms: 424 (5 per 100,000 national population) Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. The Israeli government supports the cyber security sector in a number of ways. The country has a strong technological sector that is supported well by the government and their Advanced Technology Park (one of six centres nationally) facilitates both theoretical and practical development of the sector in line with public and private interests, attracting international frims like Oracle, Dell, EMC, IBM and Deutsch Telekom to conduct R & D work in Israel. |\",\n    \"page_number\": 22,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.452\n  },\n  {\n    \"chunk_id\": \"table_p15_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3, Col4\\n| REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Cork | 129 | 37 | 92 | 7 |\\n| Galway | 39 | 8 | 31 | 5 |\\n| Dublin | 397 | 100 | 297 | 4 |\\n| Limerick | 30 | 3 | 27 | 3 |\\n| Belfast | 86 | 31 | 55 | 3 |\\n| Ireland | 734 | 191 | 543 | 1.5 |\",\n    \"page_number\": 15,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4508\n  },\n  {\n    \"chunk_id\": \"table_p20_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\\n| --- | --- | --- |\\n| Managed Security Service Provision and Advisory Services | 174 | 36% |\\n| Securing Applications, Networks and Cloud Environments | 151 | 31% |\\n| Risk, Compliance and Fraud | 138 | 28% |\\n| Threat Intelligence, Monitoring, Detection and Analysis | 129 | 26% |\\n| Operation Technology Security and Connected Devices | 64 | 13% |\\n| Identification, Authentication and Access Control | 56 | 11% |\\n| Other Firms | 92 | 19% |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.4219\n  },\n  {\n    \"chunk_id\": \"table_p14_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Large (250 FTEs or more) | 194 (89%)9 | 23 (11%) | 217 |\\n| Medium (50 - 249 FTEs) | 17 (29%) | 41 (71%) | 58 |\\n| Small (10 \\u2013 49 FTEs) | 23 (30%) | 54 (70%) | 77 |\\n| Micro (1 - 9 FTEs) | 15 (11%) | 122 (89%) | 137 |\\n| Total | 249 (51%) | 240 (49%) | 489 |\",\n    \"page_number\": 14,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3694\n  },\n  {\n    \"chunk_id\": \"table_p11_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Securing applications, networks, and cloud environments |\\n| Operational technology, security, and connected devices |\\n| Threat intelligence, monitoring, detection, and analysis |\\n| Identification, authentication, and access control |\\n| Other firms |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3598\n  },\n  {\n    \"chunk_id\": \"table_p20_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\\n| NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION) | Col1 | Col2 | Col3 | Col4 | Col5 |\\n| --- | --- | --- | --- | --- | --- |\\n| Ireland | 489 (9.7)12 | 7,351 | \\u20ac2.1bn | \\u20ac1.1bn | \\u20ac75k |\\n| Northern Ireland 13 | 104 (6)14 | 2,299 | Not Estimated | \\u00a3161m (\\u20ac190m) | \\u00a348k (\\u20ac55k) |\\n| UK 15 | 1,838 (2.7)16 | 52,727 | \\u00a310.1bn (\\u20ac11.9bn) | \\u00a35.3bn (\\u20ac6.3bn) | \\u00a360k (\\u20ac70k)17 |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3477\n  },\n  {\n    \"chunk_id\": \"table_p29_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\\n| --- | --- | --- | --- |\\n| Percentage of surveyed fri ms that export | 80% | 83% | 79% |\\n| For firms that export, key regions |  |  |  |\\n| Europe incl. EU, EEA, EFTA | 89% | 83% | 100% |\\n| United Kingdom | 86% | 93% | 87% |\\n| North America | 73% | 70% | 80% |\\n| Asia-Pacific | 61% | 55% | 70% |\\n| Gulf States | 38% | 33% | 47% |\\n| Central or South America | 32% | 23% | 47% |\\n| Africa | 27% | 20% | 37% |\\n| Other | 6% | 5% | 7% |\",\n    \"page_number\": 29,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3237\n  },\n  {\n    \"chunk_id\": \"table_p11_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Managed security service provision (MSSP) and advisory services |\\n| Risk, compliance, and fraud |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3004\n  }\n]",
+          "chunks_retrieved": [
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.5456,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\n| --- | --- | --- | --- | --- |\n| Total: | ..."
+            },
+            {
+              "page": 26,
+              "type": "table",
+              "score": 0.5063,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventio..."
+            },
+            {
+              "page": 22,
+              "type": "table",
+              "score": 0.452,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\n| COMPARATOR REGION | Col1 |\n| --- | --- |\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation ..."
+            },
+            {
+              "page": 15,
+              "type": "table",
+              "score": 0.4508,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3,..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.4219,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\n| ---..."
+            },
+            {
+              "page": 14,
+              "type": "table",
+              "score": 0.3694,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 14] Columns: FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED DOMESTIC FIRMS ALL FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.3598,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Securing applications, networks, and cloud environments |\n| Operational technology, security, and connected ..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.3477,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\n| NO. OF..."
+            },
+            {
+              "page": 29,
+              "type": "table",
+              "score": 0.3237,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 29] Columns: FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS, Col1, Col2, Col3\n| FOREIGN-OWNED ALL FIRMS DOMESTIC FIRMS FIRMS | Col1 | Col2 | Col3 |\n| --- | --- | --- | ..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.3004,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Managed security service provision (MSSP) and advisory services |\n| Risk, compliance, and fraud |"
+            }
+          ],
+          "timestamp": "2026-03-05T09:42:30.427901+00:00"
+        },
+        {
+          "step": 2,
+          "type": "action",
+          "tool": "calculate",
+          "args": {
+            "expression": "(37 + 3) / ((37 + 92) + (3 + 27)) * 100"
+          },
+          "timestamp": "2026-03-05T09:42:34.677823+00:00"
+        },
+        {
+          "step": 2,
+          "type": "observation",
+          "tool": "calculate",
+          "content": "{\n  \"expression\": \"(37 + 3) / ((37 + 92) + (3 + 27)) * 100\",\n  \"result\": 25.157232704402517,\n  \"formatted\": \"25.157233\"\n}",
+          "chunks_retrieved": null,
+          "timestamp": "2026-03-05T09:42:34.678093+00:00"
+        },
+        {
+          "step": 3,
+          "type": "think",
+          "content": "The concentration of 'Pure-Play' cybersecurity firms in the South-West region (Cork and Limerick) is approximately 25.16% (calculated from page 15). This is lower than the national average, where 'Dedicated Cyber Security Services' firms represent 33% of all cybersecurity firms (Table 4.2, page 19).",
+          "timestamp": "2026-03-05T09:42:38.049100+00:00"
+        },
+        {
+          "step": 3,
+          "type": "answer",
+          "content": "The concentration of 'Pure-Play' cybersecurity firms in the South-West region (Cork and Limerick) is approximately 25.16% (calculated from page 15). This is lower than the national average, where 'Dedicated Cyber Security Services' firms represent 33% of all cybersecurity firms (Table 4.2, page 19).",
+          "timestamp": "2026-03-05T09:42:38.049214+00:00"
+        }
+      ],
+      "iterations": 3,
+      "duration_seconds": 10.08,
+      "model": "gemini-2.5-flash",
+      "timestamp": "2026-03-05T09:42:38.049264+00:00",
+      "trace_analysis": {
+        "tools_used_count": 5,
+        "tools_used": [
+          {
+            "tool": "search_tables",
+            "args": {
+              "query": "Pure-Play cybersecurity firms South-West"
+            }
+          },
+          {
+            "tool": "search_tables",
+            "args": {
+              "query": "Pure-Play cybersecurity firms national"
+            }
+          },
+          {
+            "tool": "search_tables",
+            "args": {
+              "query": "total cybersecurity firms South-West"
+            }
+          },
+          {
+            "tool": "search_tables",
+            "args": {
+              "query": "total cybersecurity firms national"
+            }
+          },
+          {
+            "tool": "calculate",
+            "args": {
+              "expression": "(37 + 3) / ((37 + 92) + (3 + 27)) * 100"
+            }
+          }
+        ],
+        "unique_tools": [
+          "calculate",
+          "search_tables"
+        ],
+        "search_queries": [
+          "Pure-Play cybersecurity firms South-West",
+          "Pure-Play cybersecurity firms national",
+          "total cybersecurity firms South-West",
+          "total cybersecurity firms national"
+        ],
+        "calculations_made": [
+          "(37 + 3) / ((37 + 92) + (3 + 27)) * 100"
+        ],
+        "pages_referenced": [
+          11,
+          14,
+          15,
+          19,
+          20,
+          22,
+          26,
+          29
+        ],
+        "chunks_retrieved_total": 40
+      },
+      "test_id": "test_2_data_synthesis",
+      "test_name": "Test 2: The Data Synthesis Challenge",
+      "expected_behavior": "The system must navigate regional tables, extract correct comparative metrics, and synthesize a mathematically accurate response."
+    },
+    {
+      "query": "Based on our 2022 baseline and the stated 2030 job target, what is the required compound annual growth rate (CAGR) to hit that goal?",
+      "answer": "Based on the 2021 baseline employment of 7,351 and the 2030 job target of 17,333, the required compound annual growth rate (CAGR) to achieve this goal is approximately **10.0%**.\n\nThis calculation is based on data from the authoritative table on page 27 of the report.",
+      "trace": [
+        {
+          "step": 0,
+          "type": "query",
+          "content": "Based on our 2022 baseline and the stated 2030 job target, what is the required compound annual growth rate (CAGR) to hit that goal?",
+          "timestamp": "2026-03-05T09:42:48.051468+00:00"
+        },
+        {
+          "step": 1,
+          "type": "action",
+          "tool": "search_tables",
+          "args": {
+            "query": "employment 2021 2030"
+          },
+          "timestamp": "2026-03-05T09:42:50.656206+00:00"
+        },
+        {
+          "step": 1,
+          "type": "observation",
+          "tool": "search_tables",
+          "content": "[\n  {\n    \"chunk_id\": \"table_p27_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 27] Columns: GVA EMPLOYMENT, Col1, Col2\\n| GVA EMPLOYMENT | Col1 | Col2 |\\n| --- | --- | --- |\\n| 2021 | \\u20ac1,075,523,670 (current estimate) | 7,351 (current estimate) |\\n| 2022 | \\u20ac1,183,076,038 (projection) | 8,086 (projection) |\\n| 2023 | \\u20ac1,301,383,641 | 8,895 |\\n| 2024 | \\u20ac1,431,522,005 | 9,784 |\\n| 2025 | \\u20ac1,574,674,206 | 10,763 |\\n| 2026 | \\u20ac1,732,141,627 | 11,839 |\\n| 2027 | \\u20ac1,905,355,789 | 13,023 |\\n| 2028 | \\u20ac2,095,891,368 | 14,325 |\\n| 2029 | \\u20ac2,305,480,505 | 15,758 |\\n| 2030 | \\u20ac2,536,028,556 (c. \\u20ac2.5bn) | 17,333 |\",\n    \"page_number\": 27,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.3348\n  },\n  {\n    \"chunk_id\": \"table_p20_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\\n| NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION) | Col1 | Col2 | Col3 | Col4 | Col5 |\\n| --- | --- | --- | --- | --- | --- |\\n| Ireland | 489 (9.7)12 | 7,351 | \\u20ac2.1bn | \\u20ac1.1bn | \\u20ac75k |\\n| Northern Ireland 13 | 104 (6)14 | 2,299 | Not Estimated | \\u00a3161m (\\u20ac190m) | \\u00a348k (\\u20ac55k) |\\n| UK 15 | 1,838 (2.7)16 | 52,727 | \\u00a310.1bn (\\u20ac11.9bn) | \\u00a35.3bn (\\u20ac6.3bn) | \\u00a360k (\\u20ac70k)17 |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2677\n  },\n  {\n    \"chunk_id\": \"table_p26_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventions, vulnerability management, endpoint detection and response, and fraud analysis and reporting. Tines has successfully raised $41m across 3 funding rounds. The company received initial funding in Q4 2019 and has since then received investment in Q1 2021, and again in Q2. Investors include Blossom Capital, Accel, Silicon Valley CISO Investments among others. |\\n| --- |\\n| Nova Leah develop expert cybersecurity risk assessment solutions specific for connected medical devices. Nova Leah has successfully raised \\u20ac6.5m across 3 funding rounds between Q4 2017 and Q1 2019. Investors include Enterprise Ireland, COSIMO Venture, Sure Valley Venture, and Kernal Capital. The firm has recently received backing from the venture arm of US-health giant Northwell Health, a New York healthcare provider with 23 hospitals and 830 outpatient facilities, and has continued ambitions to grow. |\\n| Vaultree ofef r encryption as a service that enables firms to communicate safely in a manner that supports compliance. Vaultree has successfully raised $3.3m in their first funding round during Q4 of 2021. Investors include Enterprise Ireland, Unpopular Ventures, Halo Business Angel Network, TenEleven Ventures among others. |\\n| 4Securitas provide a \\u2018post-perimeter\\u2019 security tool that complements a traditional perimeter security model that resides at the application or data layer and monitors and protects physical/VM/Cloud/Container platforms where the data is stored. 4Securitas raised \\u20ac2.4m worth of funding across 2 funding rounds in October 2019 and September 2021. Investors include AVM Gestioni, Enterprise Ireland, and ITrust. |\",\n    \"page_number\": 26,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2417\n  },\n  {\n    \"chunk_id\": \"table_p19_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Total: | 489 |  | 7,351 |  |\\n| Dedication of Service | N | % | N | % |\\n| Dedicated Cyber Security Services | 160 | 33% | 3,368 | 46% |\\n| Diversified Services That Include a Cyber Security Ofef ring | 329 | 67% | 3,983 | 54% |\\n| Country of Origin |  |  |  |  |\\n| Domestic Firms | 240 | 49% | 2,101 | 29% |\\n| Foreign-Owned Firms | 249 | 51% | 5,250 | 71% |\\n| Size |  |  |  |  |\\n| Large | 217 | 44% | 5,304 | 72% |\\n| Medium | 58 | 12% | 1,130 | 15% |\\n| Small | 77 | 16% | 620 | 8% |\\n| Micro | 137 | 28% | 297 | 4% |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2326\n  },\n  {\n    \"chunk_id\": \"table_p20_2\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOTAL GVA, Col1, Col2, Col3, Col4\\n| TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOTAL GVA | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Dedicated | \\u20ac75k | \\u20ac136k | 3,372 | \\u20ac459m |\\n| Diversified | \\u20ac77k | \\u20ac155k | 3,983 | \\u20ac617m |\\n| Total estimate GVA: |  |  |  | \\u20ac1.1bn |\\n| Total revenue estimate: |  |  |  | \\u20ac2.1bn |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2234\n  },\n  {\n    \"chunk_id\": \"table_p19_1\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 19] Columns: ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA, Col1, Col2, Col3, Col4\\n| ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Dedicated | \\u20ac75k | \\u20ac136k | 3,372 | \\u20ac459m |\\n| Diversified | \\u20ac77k | \\u20ac155k | 3,983 | \\u20ac617m |\\n| Total estimated GVA: |  |  |  | \\u20ac1.1bn |\",\n    \"page_number\": 19,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2232\n  },\n  {\n    \"chunk_id\": \"table_p15_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3, Col4\\n| REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION | Col1 | Col2 | Col3 | Col4 |\\n| --- | --- | --- | --- | --- |\\n| Cork | 129 | 37 | 92 | 7 |\\n| Galway | 39 | 8 | 31 | 5 |\\n| Dublin | 397 | 100 | 297 | 4 |\\n| Limerick | 30 | 3 | 27 | 3 |\\n| Belfast | 86 | 31 | 55 | 3 |\\n| Ireland | 734 | 191 | 543 | 1.5 |\",\n    \"page_number\": 15,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.2029\n  },\n  {\n    \"chunk_id\": \"table_p22_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\\n| COMPARATOR REGION | Col1 |\\n| --- | --- |\\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation of digital culture across Estonian society has allowed its citizens to interact with the state almost exclusively in an online environment through a personal digital identifci ation card, and demonstrates how a state can proactively engage with the private sector to increase resilience and prevent cybercrime.21 The cyberattack against the Estonian state in 2007 resulted in a coordinated reassessment of the nation\\u2019s approach to cyber security, which saw greater cooperation between volunteers, government, and the private sector to ensure wider society was digitally literate and the online environment secure. Ireland should learn from the Estonian approach to national cyber security, promoting cyber security due diligence across all aspects of society. This will reduce the threat of future attacks on the state and promote better integration of technology across society. |\\n| Israel | Number of fri ms: 424 22 (5 per 100,000 national population) Key comparisons: Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Ireland is similar to Israel, in terms of GDP and national population, while also having few natural resources. Key strengths: Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. Key Strengths: Number of fri ms: 424 (5 per 100,000 national population) Israel has a strong domestic cyber security market and is a leader in cyber security start-ups, innovation & investment. The Israeli government supports the cyber security sector in a number of ways. The country has a strong technological sector that is supported well by the government and their Advanced Technology Park (one of six centres nationally) facilitates both theoretical and practical development of the sector in line with public and private interests, attracting international frims like Oracle, Dell, EMC, IBM and Deutsch Telekom to conduct R & D work in Israel. |\",\n    \"page_number\": 22,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.1622\n  },\n  {\n    \"chunk_id\": \"table_p20_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\\n| --- | --- | --- |\\n| Managed Security Service Provision and Advisory Services | 174 | 36% |\\n| Securing Applications, Networks and Cloud Environments | 151 | 31% |\\n| Risk, Compliance and Fraud | 138 | 28% |\\n| Threat Intelligence, Monitoring, Detection and Analysis | 129 | 26% |\\n| Operation Technology Security and Connected Devices | 64 | 13% |\\n| Identification, Authentication and Access Control | 56 | 11% |\\n| Other Firms | 92 | 19% |\",\n    \"page_number\": 20,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.1603\n  },\n  {\n    \"chunk_id\": \"table_p11_0\",\n    \"text\": \"[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\\n| CATEGORY DEFINITION |\\n| --- |\\n| Securing applications, networks, and cloud environments |\\n| Operational technology, security, and connected devices |\\n| Threat intelligence, monitoring, detection, and analysis |\\n| Identification, authentication, and access control |\\n| Other firms |\",\n    \"page_number\": 11,\n    \"chunk_type\": \"table\",\n    \"relevance_score\": 0.1364\n  }\n]",
+          "chunks_retrieved": [
+            {
+              "page": 27,
+              "type": "table",
+              "score": 0.3348,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 27] Columns: GVA EMPLOYMENT, Col1, Col2\n| GVA EMPLOYMENT | Col1 | Col2 |\n| --- | --- | --- |\n| 2021 | \u20ac1,075,523,670 (current estimate) | 7,351 (current estimate) |\n|..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.2677,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: NO. OF FIRMS (PER 100,000 NUMBER OF SECTOR AVERAGE REGION NATIONAL EMPLOYEES REVENUE SECTOR GVA SALARY POPULATION), Col1, Col2, Col3, Col4, Col5\n| NO. OF..."
+            },
+            {
+              "page": 26,
+              "type": "table",
+              "score": 0.2417,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 26] Columns: Col0, Col1\n| Tines automation solution supports cyber security professionals in managing and mitigating risks, supporting threat intelligence interventio..."
+            },
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.2326,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: NUMBER OF FIRMS EMPLOYMENT, Col1, Col2, Col3, Col4\n| NUMBER OF FIRMS EMPLOYMENT | Col1 | Col2 | Col3 | Col4 |\n| --- | --- | --- | --- | --- |\n| Total: | ..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.2234,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: TYPE OF FIRM AVERAGE SALARY E PS ET RIM EMAT PE LD O G YEV EA EST OI FM EA MTE PD L ON YU EM EB SER TOTAL GVA, Col1, Col2, Col3, Col4\n| TYPE OF FIRM AVER..."
+            },
+            {
+              "page": 19,
+              "type": "table",
+              "score": 0.2232,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 19] Columns: ESTIMATED GVA ESTIMATED NUMBER TYPE OF FIRM AVERAGE SALARY PER EMPLOYEE OF EMPLOYEES TOTAL GVA, Col1, Col2, Col3, Col4\n| ESTIMATED GVA ESTIMATED NUMBER T..."
+            },
+            {
+              "page": 15,
+              "type": "table",
+              "score": 0.2029,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 15] Columns: REGION NO. OF CYBER NO. OF OFFICES NO. OF OFFICES BUSINESSES PER SECURITY OFFICES (DEDICATED FIRMS) (DIVERSIFIED FIRMS) 10K POPULATION, Col1, Col2, Col3,..."
+            },
+            {
+              "page": 22,
+              "type": "table",
+              "score": 0.1622,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 22] Columns: COMPARATOR REGION, Col1\n| COMPARATOR REGION | Col1 |\n| --- | --- |\n| Estonia | Number of known fri ms: 55 domestic SMEs 20 Key Strengths: The permeation ..."
+            },
+            {
+              "page": 20,
+              "type": "table",
+              "score": 0.1603,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 20] Columns: SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS, Col1, Col2\n| SERVICES OFFERED (TAXONOMY GROUPS) NO. OF FIRMS % OF FIRMS | Col1 | Col2 |\n| ---..."
+            },
+            {
+              "page": 11,
+              "type": "table",
+              "score": 0.1364,
+              "preview": "[AUTHORITATIVE DATA TABLE on page 11] Columns: Col0, Col1\n| CATEGORY DEFINITION |\n| --- |\n| Securing applications, networks, and cloud environments |\n| Operational technology, security, and connected ..."
+            }
+          ],
+          "timestamp": "2026-03-05T09:42:50.707326+00:00"
+        },
+        {
+          "step": 2,
+          "type": "action",
+          "tool": "calculate",
+          "args": {
+            "expression": "((17333 / 7351)**(1 / 9)) - 1"
+          },
+          "timestamp": "2026-03-05T09:43:24.099408+00:00"
+        },
+        {
+          "step": 2,
+          "type": "observation",
+          "tool": "calculate",
+          "content": "{\n  \"expression\": \"((17333 / 7351)**(1 / 9)) - 1\",\n  \"result\": 0.0999980716195934,\n  \"formatted\": \"0.099998\"\n}",
+          "chunks_retrieved": null,
+          "timestamp": "2026-03-05T09:43:24.099757+00:00"
+        },
+        {
+          "step": 3,
+          "type": "think",
+          "content": "Based on the 2021 baseline employment of 7,351 and the 2030 job target of 17,333, the required compound annual growth rate (CAGR) to achieve this goal is approximately **10.0%**.\n\nThis calculation is based on data from the authoritative table on page 27 of the report.",
+          "timestamp": "2026-03-05T09:43:28.031438+00:00"
+        },
+        {
+          "step": 3,
+          "type": "answer",
+          "content": "Based on the 2021 baseline employment of 7,351 and the 2030 job target of 17,333, the required compound annual growth rate (CAGR) to achieve this goal is approximately **10.0%**.\n\nThis calculation is based on data from the authoritative table on page 27 of the report.",
+          "timestamp": "2026-03-05T09:43:28.031561+00:00"
+        }
+      ],
+      "iterations": 3,
+      "duration_seconds": 39.98,
+      "model": "gemini-2.5-flash",
+      "timestamp": "2026-03-05T09:43:28.031605+00:00",
+      "trace_analysis": {
+        "tools_used_count": 2,
+        "tools_used": [
+          {
+            "tool": "search_tables",
+            "args": {
+              "query": "employment 2021 2030"
+            }
+          },
+          {
+            "tool": "calculate",
+            "args": {
+              "expression": "((17333 / 7351)**(1 / 9)) - 1"
+            }
+          }
+        ],
+        "unique_tools": [
+          "calculate",
+          "search_tables"
+        ],
+        "search_queries": [
+          "employment 2021 2030"
+        ],
+        "calculations_made": [
+          "((17333 / 7351)**(1 / 9)) - 1"
+        ],
+        "pages_referenced": [
+          11,
+          15,
+          19,
+          20,
+          22,
+          26,
+          27
+        ],
+        "chunks_retrieved_total": 10
+      },
+      "test_id": "test_3_forecasting",
+      "test_name": "Test 3: The Forecasting Challenge",
+      "expected_behavior": "The system must find the historical baseline and future target, recognize the need for a mathematical operation, and execute the CAGR calculation using a tool."
+    }
+  ]
+}
